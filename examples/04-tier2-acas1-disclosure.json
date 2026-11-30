@@ -1,0 +1,59 @@
+{
+  "aams": "0.2",
+  "mandateId": "aams1:base:0x51d0a7e2:001",
+  "attributeeRef": "did:ais1:sponsor:counterparty-047-principal",
+  "agentRef": "did:ais1:base:counterparty-agent-047",
+  "issuerRef": "did:ais1:sponsor:counterparty-047-principal",
+  "tier": 2,
+  "purposes": [
+    "counterparty_assessment_for_payment"
+  ],
+  "scope": {
+    "defaultEffect": "exclude",
+    "entries": [
+      {
+        "actionClass": "disclosure",
+        "effect": "attribute",
+        "qualifier": {
+          "stepTypes": [
+            "identity_verification",
+            "beneficial_ownership",
+            "purpose_and_nature",
+            "sanctions_screening",
+            "pep_screening",
+            "ongoing_monitoring"
+          ],
+          "audiences": [
+            "did:ais1:base:assessing-agent-012",
+            "class:licensed-payment-institution"
+          ]
+        }
+      }
+    ]
+  },
+  "controls": [],
+  "enforcementRef": "aes1:base:enclave-counterparty-047",
+  "validFrom": "2026-12-01T00:00:00Z",
+  "notAfter": "2027-05-31T23:59:59Z",
+  "revocationEffect": "prospective",
+  "status": "active",
+  "statusHistory": [
+    {
+      "state": "active",
+      "at": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "statusEndpoint": "https://mandates.operator.example.com/aams/status/aams1:base:0x51d0a7e2:001",
+  "anchor": {
+    "chainId": "eip155:8453",
+    "contract": "0x51d0a7e2",
+    "contentHash": "sha256:c3a1"
+  },
+  "signature": {
+    "alg": "EdDSA",
+    "hashAlg": "SHA-256",
+    "canonicalisation": "JCS",
+    "keyRef": "did:ais1:sponsor:counterparty-047-principal#key-1",
+    "value": "z2kFbXr7"
+  }
+}

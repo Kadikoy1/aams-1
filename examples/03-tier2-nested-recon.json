@@ -1,0 +1,98 @@
+{
+  "aams": "0.2",
+  "mandateId": "aams1:base:0x7a3f9c21:002-n1",
+  "attributeeRef": "did:ais1:sponsor:kadikoy-bm-202302362",
+  "agentRef": "did:ais1:base:payagent-recon-001",
+  "issuerRef": "did:ais1:base:payagent-001",
+  "parentMandateRef": "aams1:base:0x7a3f9c21:002",
+  "tier": 2,
+  "purposes": [
+    "treasury_settlement"
+  ],
+  "scope": {
+    "defaultEffect": "exclude",
+    "entries": [
+      {
+        "actionClass": "transaction",
+        "effect": "attribute",
+        "qualifier": {
+          "instrument": [
+            "stablecoin"
+          ],
+          "direction": [
+            "outbound"
+          ],
+          "category": [
+            "fee_refund"
+          ]
+        },
+        "controlRefs": [
+          "ctl-refund-01"
+        ]
+      }
+    ]
+  },
+  "controls": [
+    {
+      "controlId": "ctl-refund-01",
+      "appliesTo": "transaction/stablecoin/outbound/fee_refund",
+      "limit": {
+        "metric": "amount",
+        "currency": "USD",
+        "perAct": "250",
+        "perPeriod": {
+          "window": "P1D",
+          "cap": "2500"
+        }
+      },
+      "adoptionCondition": {
+        "anyOf": [
+          {
+            "metric": "sanctionsResult",
+            "operator": "neq",
+            "value": "clear"
+          }
+        ]
+      },
+      "adopters": [
+        "did:ais1:sponsor:kadikoy-officer-treasury"
+      ],
+      "quorum": 1,
+      "adoptionPath": {
+        "route": [
+          "did:ais1:sponsor:kadikoy-officer-treasury"
+        ],
+        "timeout": "PT4H",
+        "fallback": "decline"
+      },
+      "evidenceRequired": [
+        "sanctions_screening"
+      ]
+    }
+  ],
+  "maxNestDepth": 0,
+  "enforcementRef": "aes1:base:enclave-kadikoy-treasury-001",
+  "validFrom": "2026-12-15T00:00:00Z",
+  "notAfter": "2027-06-30T23:59:59Z",
+  "revocationEffect": "prospective",
+  "status": "active",
+  "statusHistory": [
+    {
+      "state": "active",
+      "at": "2026-12-15T00:00:00Z"
+    }
+  ],
+  "statusEndpoint": "https://aams-1.org/status/aams1:base:0x7a3f9c21:002-n1",
+  "anchor": {
+    "chainId": "eip155:8453",
+    "contract": "0x7a3f9c21",
+    "contentHash": "sha256:9b07"
+  },
+  "signature": {
+    "alg": "EdDSA",
+    "hashAlg": "SHA-256",
+    "canonicalisation": "JCS",
+    "keyRef": "did:ais1:base:payagent-001#key-1",
+    "value": "z3Hq8vNw"
+  }
+}

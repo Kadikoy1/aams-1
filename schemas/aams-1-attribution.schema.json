@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aams-1.org/schemas/aams-1-attribution.schema.json",
+  "title": "AAMS-1 Attribution Record",
+  "description": "AAMS-1 v0.2 Attribution Record: the attribution status of one act tested against a Mandate, carried in the act's AAS-1 record. CC0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["aams", "mandateId", "mandateHash", "attributeeRef", "agentRef", "actRef", "controlRefs",
+               "attributionStatus", "basis", "determinedAt", "signature"],
+  "properties": {
+    "aams": { "const": "0.2" },
+    "mandateId": { "type": "string", "pattern": "^aams1:[a-z0-9]+:[A-Za-z0-9]+:[A-Za-z0-9-]+$" },
+    "mandateHash": { "type": "string", "pattern": "^sha256:" },
+    "attributeeRef": { "$ref": "#/$defs/sponsorDid" },
+    "agentRef": { "$ref": "#/$defs/ais1Did" },
+    "actRef": { "type": "string", "pattern": "^aas1:" },
+    "controlRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "attributionStatus": { "enum": ["attributed", "pending_adoption", "not_attributed"] },
+    "basis": { "enum": ["within_mandate", "adopted", "awaiting_adoption", "out_of_scope", "over_limit",
+                        "adoption_declined", "adoption_lapsed", "mandate_inactive"] },
+    "determinedAt": { "type": "string", "format": "date-time" },
+    "finalAt": { "type": "string", "format": "date-time" },
+    "adoptions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["adopterRef", "decision", "at", "signature"],
+        "properties": {
+          "adopterRef": { "description": "A person, never an agent.", "$ref": "#/$defs/sponsorDid" },
+          "adoptedThrough": { "description": "The natural person through whom a legal-person adopter decided. Never an agent.", "$ref": "#/$defs/sponsorDid" },
+          "decision": { "enum": ["adopt", "decline"] },
+          "at": { "type": "string", "format": "date-time" },
+          "signature": { "$ref": "#/$defs/signature" }
+        }
+      }
+    },
+    "supersedes": { "type": "string", "minLength": 1 },
+    "signature": { "$ref": "#/$defs/signature" }
+  },
+  "allOf": [
+    {
+      "description": "Interim: no finalAt; basis is awaiting_adoption.",
+      "if": { "properties": { "attributionStatus": { "const": "pending_adoption" } } },
+      "then": { "not": { "required": ["finalAt"] }, "properties": { "basis": { "const": "awaiting_adoption" } } }
+    },
+    {
+      "description": "Final statuses carry finalAt.",
+      "if": { "properties": { "attributionStatus": { "enum": ["attributed", "not_attributed"] } } },
+      "then": { "required": ["finalAt"] }
+    },
+    {
+      "description": "Attributed: basis is within_mandate or adopted; adopted requires adoptions.",
+      "if": { "properties": { "attributionStatus": { "const": "attributed" } } },
+      "then": { "properties": { "basis": { "enum": ["within_mandate", "adopted"] } } }
+    },
+    {
+      "if": { "properties": { "basis": { "const": "adopted" } } },
+      "then": { "required": ["adoptions", "supersedes"],
+                "properties": { "adoptions": { "contains": { "properties": { "decision": { "const": "adopt" } } } } } }
+    },
+    {
+      "description": "Not attributed: basis is a reason for non-attribution.",
+      "if": { "properties": { "attributionStatus": { "const": "not_attributed" } } },
+      "then": { "properties": { "basis": { "enum": ["out_of_scope", "over_limit", "adoption_declined", "adoption_lapsed", "mandate_inactive"] } } }
+    }
+  ],
+  "$defs": {
+    "ais1Did": { "type": "string", "pattern": "^did:ais1:[a-z0-9]+:[A-Za-z0-9._-]+(#[A-Za-z0-9._-]+)?$" },
+    "sponsorDid": { "type": "string", "pattern": "^did:ais1:sponsor:[A-Za-z0-9._-]+$" },
+    "signature": {
+      "type": "object", "additionalProperties": false,
+      "required": ["alg", "hashAlg", "canonicalisation", "keyRef", "value"],
+      "properties": {
+        "alg": { "enum": ["EdDSA", "ES256K", "ES256"] },
+        "hashAlg": { "const": "SHA-256" },
+        "canonicalisation": { "const": "JCS" },
+        "keyRef": { "$ref": "#/$defs/ais1Did" },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

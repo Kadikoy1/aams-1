@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AAMS-1 — Agent Attribution &amp; Mandate Standard</title>
+<meta name="description" content="AAMS-1 states, in advance and in machine-readable form, the extent to which the acts of an AI agent are attributed to a legal person. The Mandate: five properties, three tiers. CC0.">
+<meta property="og:title" content="AAMS-1 — Agent Attribution &amp; Mandate Standard">
+<meta property="og:description" content="Whose act is it? The open standard for attributing the acts of AI agents to legal persons. v0.2 · CC0.">
+<meta property="og:url" content="https://aams-1.org/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","name":"AAMS-1 — Agent Attribution & Mandate Standard","version":"0.2","datePublished":"2026-11-29","publisher":{"@type":"Organization","name":"Kadikoy Limited"},"license":"https://creativecommons.org/publicdomain/zero/1.0/","url":"https://aams-1.org/"}
+</script>
+<style>
+:root{
+  --ink:#0F172A; --ink-2:#475569; --ink-3:#94A3B8; --rule:#E2E8F0; --bg:#FFFFFF; --bg-2:#F8FAFC;
+  --code-bg:#0F172A;
+  --accent:#4F46E5; --accent-deep:#312E81; --accent-soft:#EEF2FF; --accent-soft-2:#E0E7FF;
+  --good:#059669; --good-soft:#ECFDF5; --warn:#B45309; --warn-soft:#FFFBEB; --bad:#DC2626; --bad-soft:#FEF2F2;
+  --sans:'Inter',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:var(--mono);font-size:.88em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.mark{width:30px;height:30px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:600}
+.navlinks{display:flex;gap:24px;align-items:center;font-size:14px}
+.navlinks a{color:var(--ink-2)}
+.navlinks a.gh{border:1px solid var(--rule);padding:6px 12px;color:var(--ink);font-weight:500}
+@media(max-width:820px){.navlinks a:not(.gh){display:none}}
+
+/* hero */
+.hero{text-align:center;padding:96px 0 72px;border-bottom:1px solid var(--rule)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--accent-deep);background:var(--accent-soft);border:1px solid var(--accent-soft-2);padding:6px 12px;border-radius:999px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,70,229,.5)}70%{box-shadow:0 0 0 10px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.05;max-width:16ch;margin:0 auto 22px}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+.lede{font-size:19px;color:var(--ink-2);max-width:680px;margin:0 auto 34px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:12px 20px;font-weight:600;font-size:15px;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn:hover{text-decoration:none;opacity:.9}
+.hero-meta{margin-top:36px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.hero-meta span+span::before{content:"·";margin-right:10px}
+
+/* sections */
+section{padding:96px 0;border-bottom:1px solid var(--rule)}
+section.alt{background:var(--bg-2)}
+.section-label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:22ch;margin-bottom:18px}
+.intro{font-size:17px;color:var(--ink-2);max-width:760px;margin-bottom:40px}
+h3{font-size:18px;font-weight:700;margin-bottom:8px;letter-spacing:-.01em}
+p+p{margin-top:12px}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule)}
+.compare>div{padding:32px}
+.compare .without{background:#fff;border-right:1px solid var(--rule)}
+.compare .with{background:var(--good-soft)}
+.compare h3{display:flex;align-items:center;gap:10px}
+.disc{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;flex:none}
+.without .disc{background:var(--bad)} .with .disc{background:var(--good)}
+.compare ul{list-style:none;margin-top:16px}
+.compare li{padding:10px 0;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-2)}
+.compare li strong{color:var(--ink)}
+@media(max-width:760px){.compare{grid-template-columns:1fr}.compare .without{border-right:0;border-bottom:1px solid var(--rule)}}
+
+/* attribution status */
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.set{border:1px solid var(--rule);padding:26px;background:#fff}
+.set .k{font-family:var(--mono);font-size:12px;margin-bottom:10px}
+.set.a{border-top:3px solid var(--good)} .set.a .k{color:var(--good)}
+.set.b{border-top:3px solid var(--warn)} .set.b .k{color:var(--warn)}
+.set.c{border-top:3px solid var(--ink-3)} .set.c .k{color:var(--ink-2)}
+.set p{font-size:15px;color:var(--ink-2)}
+@media(max-width:860px){.sets{grid-template-columns:1fr}}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.class-card{border:1px solid var(--rule);padding:26px;background:#fff}
+.class-card .id{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px;font-weight:600}
+.class-card p{font-size:15px;color:var(--ink-2)}
+.class-card .req{margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule);font-size:13px;color:var(--ink-2)}
+.class-card .req b{color:var(--ink);font-weight:600}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.tier{padding:28px;background:#fff}
+.tier+.tier{border-left:1px solid var(--rule)}
+.tier .lvl{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-bottom:6px}
+.tier.top{background:var(--accent-soft)}
+.tier p{font-size:15px;color:var(--ink-2)}
+@media(max-width:860px){.tiers{grid-template-columns:1fr}.tier+.tier{border-left:0;border-top:1px solid var(--rule)}}
+
+/* code */
+pre{background:var(--code-bg);color:#E2E8F0;font-family:var(--mono);font-size:13px;line-height:1.65;padding:26px;overflow-x:auto}
+pre .c{color:#64748B} pre .k{color:#A5B4FC} pre .s{color:#86EFAC}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+tr.self td{background:var(--accent-soft)}
+
+/* timeline */
+.tl-row{display:grid;grid-template-columns:140px 1fr 120px;gap:24px;padding:20px 0;border-top:1px solid var(--rule);align-items:start}
+.tl-row .ph{font-family:var(--mono);font-size:13px;font-weight:600}
+.tl-row p{font-size:15px;color:var(--ink-2)}
+.status{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:999px;justify-self:end;white-space:nowrap}
+.status.live{background:var(--good-soft);color:var(--good)} .status.soon{background:var(--warn-soft);color:var(--warn)} .status.past{background:var(--bg-2);color:var(--ink-3)}
+@media(max-width:700px){.tl-row{grid-template-columns:1fr}.status{justify-self:start}}
+
+/* docs */
+.doc{display:block;border:1px solid var(--rule);padding:24px;background:#fff;color:var(--ink)}
+.doc:hover{border-color:var(--accent);text-decoration:none}
+.doc .kind{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
+.doc h4{font-size:16px;font-weight:700;margin-bottom:6px}
+.doc p{font-size:14px;color:var(--ink-2)}
+.doc .meta{margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+
+/* feedback */
+.lookbox{border:1px solid var(--rule);background:#fff;padding:28px;margin-bottom:28px}
+.lookbox ol{padding-left:20px;color:var(--ink-2)}
+.lookbox li{padding:6px 0}
+form{display:grid;gap:14px;max-width:680px}
+label{font-size:13px;font-weight:600}
+input,select,textarea{width:100%;font-family:var(--sans);font-size:15px;padding:12px;border:1px solid var(--rule);background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft-2);border-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+
+footer{padding:48px 0;font-size:13px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .mono{font-size:12px}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:18px 22px;font-size:15px;color:var(--ink-2);margin-top:28px}
+.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><span class="mark">A1</span>AAMS-1</a>
+  <div class="navlinks">
+    <a href="#what">What it is</a><a href="#mandate">The Mandate</a><a href="#properties">Properties</a><a href="#tiers">Tiers</a><a href="#stack">Stack</a><a href="#feedback">Comment</a>
+    <a class="gh" href="https://github.com/Kadikoy1/aams-1">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="pill"><span class="dot"></span>v0.2 · Draft for public comment · closes 28 February 2027</div>
+  <h1>Not whose agent. <em>Whose act.</em></h1>
+  <p class="lede">AAMS-1 states, in advance and in machine-readable form, the extent to which the acts of an AI agent are attributed to a legal person. Nothing is conferred on the agent. The Mandate says which of its acts are someone's own.</p>
+  <div class="ctas">
+    <a class="btn primary" href="AAMS-1_Specification_v0_2.pdf">Read the specification</a>
+    <a class="btn ghost" href="#feedback">Comment</a>
+  </div>
+  <div class="hero-meta"><span>Agent Attribution &amp; Mandate Standard</span><span>Kadikoy Limited, Bermuda</span><span>CC0</span></div>
+</div></header>
+
+<section id="what"><div class="wrap">
+  <div class="section-label">What it is</div>
+  <h2>Delegated authority is the <em>wrong analogy.</em></h2>
+  <p class="intro">Agency is a relationship between two persons. The agent accepts the role, holds the authority and owes duties. An AI agent does none of these. Attribution is the more precise frame: the treatment of an act as the act of a legal person. AAMS-1 lets that person make a statement of attribution before the act, in a form a counterparty, an enclave and a court can all read.</p>
+  <div class="compare">
+    <div class="without">
+      <h3><span class="disc">✕</span>Delegated authority</h3>
+      <ul>
+        <li><strong>A principal confers authority on an agent.</strong> The agent is treated as a delegate who holds something.</li>
+        <li><strong>Outside authority, the agent answers.</strong> For an AI agent there is no one there. The gap is hidden.</li>
+        <li><strong>Sub-agents mean sub-delegation.</strong> Each level weakens the link to an answerable person.</li>
+        <li><strong>A human "approves" the agent's request.</strong> Permission is given to a system.</li>
+      </ul>
+    </div>
+    <div class="with">
+      <h3><span class="disc">✓</span>Attribution</h3>
+      <ul>
+        <li><strong>An attributee states which acts are its own.</strong> The agent holds nothing and nothing is conferred.</li>
+        <li><strong>Outside the Mandate, the Mandate says nothing.</strong> The boundary is explicit, and the law of liability takes over there.</li>
+        <li><strong>Every nested Mandate names the same attributee.</strong> The distance to an answerable person is always zero.</li>
+        <li><strong>A named person adopts the act.</strong> The human determination is that the act is the attributee's.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="mandate" class="alt"><div class="wrap">
+  <div class="section-label">Attribution status</div>
+  <h2>Every act ends in <em>yes or no.</em></h2>
+  <p class="intro">A Mandate is a signed statement by the attributee: acts of this agent, of these classes, for these purposes, within these limits, until this time, are mine. Every act tested against it receives an attribution status — two final, one interim. Once final, the status is fixed and carried in the act's AAS-1 record.</p>
+  <div class="sets">
+    <div class="set a"><div class="k">attributed · final</div><h3>Yes, it's the attributee's act</h3><p>In scope, for a stated purpose, under every limit — and either meeting no adoption condition, or adopted to quorum. <i>USD 5,000 to a known, cleared counterparty.</i></p></div>
+    <div class="set b"><div class="k">pending_adoption · interim</div><h3>Only if a named person adopts it</h3><p>Held and never executed until adopted. Always resolves: adopted → <code>attributed</code>; declined or lapsed → <code>not_attributed</code>. <i>USD 25,000, awaiting two officers.</i></p></div>
+    <div class="set c"><div class="k">not_attributed · final</div><h3>No, not by this Mandate</h3><p>Out of scope, over a hard limit, adoption refused or lapsed, or Mandate not active. What follows is for the applicable law. <i>USD 75,000, or a currency trade.</i></p></div>
+  </div>
+  <div class="note"><b>A determination, not a property.</b> The same act gets a different status under a different Mandate, or at a different time. But once final it is fixed: revocation is prospective, so an act <code>attributed</code> on Tuesday stays attributed if the Mandate is revoked on Wednesday. <b>Mandate status</b> says whether the statement is in force; <b>attribution status</b> says what it made of a particular act.</div>
+</div></section>
+
+<section id="properties"><div class="wrap">
+  <div class="section-label">Five properties</div>
+  <h2>Genuine, bounded, current — <em>and to one person.</em></h2>
+  <p class="intro">Every Mandate at every tier MUST satisfy all five. Each is verifiable from the Mandate and the referenced AIS-1 identities, without trusting the issuer.</p>
+  <div class="grid">
+    <div class="class-card"><div class="id">P1</div><h3>Identified Attributee</h3><p>A named legal person holding an AIS-1 Sponsor Card, signed for by the issuer. The same attributee at every depth of a chain.</p><div class="req"><b>Rejects:</b> an agent as attributee; a nested Mandate naming someone else.</div></div>
+    <div class="class-card"><div class="id">P2</div><h3>Scope Specificity</h3><p>Enumerated action classes and enumerated purposes. Default <code>exclude</code>.</p><div class="req"><b>Rejects:</b> free text; wildcards; "general" attribution.</div></div>
+    <div class="class-card"><div class="id">P3</div><h3>Threshold Determinism</h3><p>Every limit and adoption condition is a predicate. Attribution is decidable after the event from the records alone.</p><div class="req"><b>Rejects:</b> "reasonable judgment"; "sole discretion".</div></div>
+    <div class="class-card"><div class="id">P4</div><h3>Adoption Path</h3><p>Named adopters, quorum, a bounded timeout and a fallback that never attributes at Tier II+. An adopter may be a legal person, deciding through a named natural person.</p><div class="req"><b>Rejects:</b> unnamed persons; agents as adopters; adoption through an agent; attribute-on-timeout.</div></div>
+    <div class="class-card"><div class="id">P5</div><h3>Independent Status Resolution</h3><p>A required expiry, and status any relying party can read on-chain or at a declared endpoint.</p><div class="req"><b>Rejects:</b> standing Mandates; status held only by the issuer.</div></div>
+  </div>
+</div></section>
+
+<section id="tiers" class="alt"><div class="wrap">
+  <div class="section-label">Three tiers</div>
+  <h2>How firmly the attributee is fixed, and <em>how surely it is enforced.</em></h2>
+  <p class="intro">The tier measures the strength of identification and enforcement, not the prudence of the limits.</p>
+  <div class="tiers">
+    <div class="tier"><div class="lvl">TIER I</div><h3>Declared</h3><p>Declared by the attributee under its AIS-1 identity. Enforcement referenced but not certified. Development and internal use.</p></div>
+    <div class="tier"><div class="lvl">TIER II</div><h3>Accountable</h3><p>A legal-person attributee with an active AIS-1 identity; named adopters, at least one a natural person; enforcement in an AES-1 Tier II+ enclave; exclude by default; no attributing fallback. Counterparty grade.</p></div>
+    <div class="tier top"><div class="lvl">TIER III</div><h3>Constituted</h3><p>Tier II, adopted by the attributee's own governing body and recorded with its constitutional documents. No external regime assumed, and no prescribed form of resolution.</p></div>
+  </div>
+</div></section>
+
+<section id="verify"><div class="wrap">
+  <div class="section-label">Verification</div>
+  <h2>Whose act will this be? <em>Answered before it happens.</em></h2>
+  <p class="intro">A relying party, or the AES-1 enforcement point itself, runs the same check against the same Mandate and reaches the same result.</p>
+<pre><span class="c">// AAMS-1 v0.2 — would this act be attributed?</span>
+<span class="k">const</span> m = <span class="k">await</span> aams1.fetch(mandateId);
+
+<span class="c">// P1 — signature, and one attributee along the whole chain</span>
+assert(verifySignature(m, (<span class="k">await</span> ais1.resolve(m.issuerRef)).verificationMethod));
+<span class="k">for</span> (<span class="k">const</span> p <span class="k">of await</span> aams1.chain(m)) assert(p.attributeeRef === m.attributeeRef);
+
+<span class="c">// P5 — live status at reliance time, never cached</span>
+assert((<span class="k">await</span> aams1.status(m)) === <span class="s">'active'</span> &amp;&amp; now &lt; m.notAfter);
+
+<span class="c">// P2 — class and purpose</span>
+<span class="k">const</span> entry = aams1.scopeEntryFor(m.scope, act);
+assert(entry?.effect === <span class="s">'attribute'</span> &amp;&amp; m.purposes.includes(act.purpose));
+
+<span class="c">// P3 / P4 — limits, then adoption</span>
+<span class="k">for</span> (<span class="k">const</span> c <span class="k">of</span> aams1.controlsFor(m, entry)) {
+  assert(aams1.underLimit(c.limit, act, priorActivity));
+  <span class="k">if</span> (aams1.conditionMet(c.adoptionCondition, act))
+    <span class="k">return</span> attributedOnAdoption(c.adopters, c.quorum, c.adoptionPath);
+}
+<span class="k">return</span> attributed(m.attributeeRef);</pre>
+</div></section>
+
+<section id="stack" class="alt"><div class="wrap">
+  <div class="section-label">Stack</div>
+  <h2>Every other standard says who, where or what. <em>This one says whose.</em></h2>
+  <p class="intro">AAMS-1 is the attribution layer. It binds to each sibling, and a Mandate attributing the <code>disclosure</code> class satisfies the five ACAS-1 disclosure-mandate properties by construction.</p>
+  <table>
+    <tr><th>Standard</th><th>Answers</th><th>Binding to AAMS-1</th></tr>
+    <tr><td><a href="https://ais-1.org/">AIS-1</a></td><td>Who is the agent</td><td>Attributee, agent, issuer and adopters are AIS-1 identities; adopters are Sponsor Cards with <code>entity_type: individual</code>.</td></tr>
+    <tr><td><a href="https://aes-1.org/">AES-1</a></td><td>Where it runs</td><td>The enforcement point. The enclave's controls are the Mandate; operator exclusion prevents silent override.</td></tr>
+    <tr><td><a href="https://aas-1.org/">AAS-1</a></td><td>What it did</td><td>Every decision — attributed, held, adopted, declined — emits a Class A record citing the Mandate.</td></tr>
+    <tr><td><a href="https://acas-1.org/">ACAS-1</a></td><td>What diligence it carries</td><td>A <code>disclosure</code> Mandate is a conforming ACAS-1 <code>mandateRef</code>. Adoption is a determination reserved to a person.</td></tr>
+    <tr><td><a href="https://ars-1.org/">ARS-1</a></td><td>How value moves</td><td>A transfer meeting an adoption condition completes its adoption path before settlement is instructed.</td></tr>
+    <tr><td><a href="https://aivs-1.org/">AIVS-1</a></td><td>What the work is worth</td><td><code>triggerAuthority</code> may cite a <code>mandateId</code>.</td></tr>
+    <tr class="self"><td>AAMS-1</td><td>Whose act it is</td><td>—</td></tr>
+  </table>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+  <div class="section-label">Roadmap</div>
+  <h2>From statement to <em>constitution.</em></h2>
+  <div style="margin-top:32px">
+    <div class="tl-row"><div class="ph">v0.1</div><p>Initial specification, agency framing.</p><span class="status past">Superseded</span></div>
+    <div class="tl-row"><div class="ph">v0.2</div><p>Attribution model and attribution status; Mandate and Attribution Record schemas; ten examples and nineteen negative cases; ACAS-1 mapping; repository and site.</p><span class="status live">Published</span></div>
+    <div class="tl-row"><div class="ph">v0.3</div><p>Predicate grammar; reference verifier with chain-equality check; AES-1 enforcement-point adapter.</p><span class="status soon">Q1 2027</span></div>
+    <div class="tl-row"><div class="ph">v0.4</div><p>Reference deployment: PayAgent under a Tier II Mandate in an AES-1 enclave for 90 days, with a nested Mandate and full AAS-1 decision trail.</p><span class="status soon">Q1 2027</span></div>
+    <div class="tl-row"><div class="ph">v0.5</div><p>Profiles: BMA systems and controls; ACAS-1 disclosure.</p><span class="status soon">Q2 2027</span></div>
+    <div class="tl-row"><div class="ph">v1.0</div><p>Conformance harness; stable schemas; submission to standards bodies.</p><span class="status soon">2027</span></div>
+  </div>
+</div></section>
+
+<section id="documents" class="alt"><div class="wrap">
+  <div class="section-label">Documents</div>
+  <h2>Specification and <em>supporting materials.</em></h2>
+  <div class="grid">
+    <a class="doc" href="AAMS-1_Specification_v0_2.pdf"><div class="kind">Specification</div><h4>AAMS-1 Specification v0.2</h4><p>The attribution model, the Mandate, attribution status, P1–P5, tiers, nested Mandates, verification and reliance, stack bindings, worked examples.</p><div class="meta">PDF · Markdown</div></a>
+    <a class="doc" href="https://github.com/Kadikoy1/aams-1"><div class="kind">Repository</div><h4>github.com/Kadikoy1/aams-1</h4><p>Specification, examples, validator and the CI workflow that runs them on every change.</p><div class="meta">GitHub · CC0</div></a>
+  </div>
+</div></section>
+
+<section id="feedback"><div class="wrap">
+  <div class="section-label">Public comment</div>
+  <h2>Comment on <em>v0.2.</em></h2>
+  <p class="intro">The comment period closes 28 February 2027. Comments are considered for v0.3, and a disposition of each is published with it.</p>
+  <div class="lookbox">
+    <h3>Open questions</h3>
+    <ol>
+      <li>Attribution status (section 3.2): is <code>not_attributed</code> the right boundary, or should a Mandate be able to state anything about acts outside it?</li>
+      <li>Adoption by legal persons (P4): is <code>adoptedThrough</code> a named natural person the right rule?</li>
+      <li>Prospective revocation and reliance (section 8.2): is a signed statement plus verified live status the right foundation for a counterparty's position?</li>
+      <li>Nested Mandates (section 7): is treating the issue of a nested Mandate as itself an attributed act sound?</li>
+      <li>Should <code>attribute</code> be removed as a Tier I fallback altogether?</li>
+      <li>Tier III: what should <code>resolutionRef</code> evidence, and which supervisory profiles come first?</li>
+    </ol>
+  </div>
+  <form id="fb" onsubmit="return send(event)">
+    <div class="row2">
+      <div><label for="n">Name</label><input id="n" required></div>
+      <div><label for="o">Organisation</label><input id="o"></div>
+    </div>
+    <div><label for="sec">Section</label>
+      <select id="sec"><option>General</option><option>3.2 Attribution status</option><option>4 Properties (P1–P5)</option><option>5 Fields and schema</option><option>5.5 Attribution Record</option><option>6 Tiers</option><option>7 Nested Mandates</option><option>8 Verification and reliance</option><option>9 Stack bindings / ACAS-1</option><option>10 What attribution reveals</option></select></div>
+    <div><label for="c">Comment</label><textarea id="c" required></textarea></div>
+    <div><button class="btn primary" type="submit">Send comment</button></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div>AAMS-1 — Agent Attribution &amp; Mandate Standard v0.2<br>Kadikoy Limited, Bermuda (Reg. 202302362) · <a href="mailto:info@aiagentsservices.net">info@aiagentsservices.net</a></div>
+  <div class="mono">CC0 · No rights reserved</div>
+</div></footer>
+
+<script>
+function send(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value;};
+  var subject='AAMS-1 v0.2 comment — '+v('sec');
+  var body='Name: '+v('n')+'\nOrganisation: '+v('o')+'\nSection: '+v('sec')+'\n\n'+v('c');
+  location.href='mailto:info@aiagentsservices.net?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  return false;
+}
+</script>
+</body>
+</html>

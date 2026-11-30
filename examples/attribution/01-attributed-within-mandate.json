@@ -1,0 +1,22 @@
+{
+  "aams": "0.2",
+  "mandateId": "aams1:base:0x7a3f9c21:001",
+  "mandateHash": "sha256:4f1c",
+  "attributeeRef": "did:ais1:sponsor:kadikoy-bm-202302362",
+  "agentRef": "did:ais1:base:payagent-001",
+  "controlRefs": [
+    "ctl-pay-01"
+  ],
+  "signature": {
+    "alg": "EdDSA",
+    "hashAlg": "SHA-256",
+    "canonicalisation": "JCS",
+    "keyRef": "did:ais1:base:enclave-kadikoy-treasury-001#key-1",
+    "value": "zSig"
+  },
+  "actRef": "aas1:base:payagent-001:act-0101",
+  "attributionStatus": "attributed",
+  "basis": "within_mandate",
+  "determinedAt": "2026-12-02T09:00:00Z",
+  "finalAt": "2026-12-02T09:00:00Z"
+}

@@ -1,0 +1,108 @@
+{
+  "aams": "0.2",
+  "mandateId": "aams1:base:0x7a3f9c21:001",
+  "attributeeRef": "did:ais1:sponsor:kadikoy-bm-202302362",
+  "agentRef": "did:ais1:base:payagent-001",
+  "issuerRef": "did:ais1:sponsor:kadikoy-bm-202302362",
+  "tier": 2,
+  "purposes": [
+    "treasury_settlement"
+  ],
+  "scope": {
+    "defaultEffect": "attribute",
+    "entries": [
+      {
+        "actionClass": "transaction",
+        "effect": "attribute",
+        "qualifier": {
+          "instrument": [
+            "stablecoin"
+          ],
+          "direction": [
+            "outbound"
+          ]
+        },
+        "controlRefs": [
+          "ctl-pay-01"
+        ]
+      }
+    ]
+  },
+  "controls": [
+    {
+      "controlId": "ctl-pay-01",
+      "appliesTo": "transaction/stablecoin/outbound",
+      "limit": {
+        "metric": "amount",
+        "currency": "USD",
+        "perAct": "50000",
+        "perPeriod": {
+          "window": "P1D",
+          "cap": "100000"
+        },
+        "aggregate": "1000000"
+      },
+      "adoptionCondition": {
+        "anyOf": [
+          {
+            "metric": "amount",
+            "operator": "gt",
+            "value": "10000"
+          },
+          {
+            "metric": "counterpartyNovelty",
+            "operator": "eq",
+            "value": "first_seen"
+          },
+          {
+            "metric": "sanctionsResult",
+            "operator": "neq",
+            "value": "clear"
+          }
+        ]
+      },
+      "adopters": [
+        "did:ais1:sponsor:kadikoy-officer-treasury",
+        "did:ais1:sponsor:kadikoy-officer-finance"
+      ],
+      "quorum": 2,
+      "adoptionPath": {
+        "route": [
+          "did:ais1:sponsor:kadikoy-officer-treasury",
+          "did:ais1:sponsor:kadikoy-officer-finance"
+        ],
+        "timeout": "PT4H",
+        "fallback": "hold"
+      },
+      "evidenceRequired": [
+        "sanctions_screening",
+        "aas1_record"
+      ]
+    }
+  ],
+  "maxNestDepth": 0,
+  "enforcementRef": "aes1:base:enclave-kadikoy-treasury-001",
+  "validFrom": "2026-12-01T00:00:00Z",
+  "notAfter": "2027-11-30T23:59:59Z",
+  "revocationEffect": "prospective",
+  "status": "active",
+  "statusHistory": [
+    {
+      "state": "active",
+      "at": "2026-12-01T00:00:00Z"
+    }
+  ],
+  "statusEndpoint": "https://aams-1.org/status/aams1:base:0x7a3f9c21:001",
+  "anchor": {
+    "chainId": "eip155:8453",
+    "contract": "0x7a3f9c21",
+    "contentHash": "sha256:4f1c"
+  },
+  "signature": {
+    "alg": "EdDSA",
+    "hashAlg": "SHA-256",
+    "canonicalisation": "JCS",
+    "keyRef": "did:ais1:sponsor:kadikoy-bm-202302362#key-1",
+    "value": "z58dYMy3"
+  }
+}

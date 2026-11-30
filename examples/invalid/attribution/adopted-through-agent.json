@@ -1,0 +1,38 @@
+{
+  "aams": "0.2",
+  "mandateId": "aams1:base:0x9e44b0c1:001",
+  "mandateHash": "sha256:4f1c",
+  "attributeeRef": "did:ais1:sponsor:example-operating-co-bm",
+  "agentRef": "did:ais1:base:operating-agent-001",
+  "controlRefs": [
+    "ctl-pay-01"
+  ],
+  "signature": {
+    "alg": "EdDSA",
+    "hashAlg": "SHA-256",
+    "canonicalisation": "JCS",
+    "keyRef": "did:ais1:base:enclave-kadikoy-treasury-001#key-1",
+    "value": "zSig"
+  },
+  "actRef": "aas1:base:operating-agent-001:act-0001",
+  "attributionStatus": "attributed",
+  "basis": "adopted",
+  "determinedAt": "2026-12-03T09:00:00Z",
+  "finalAt": "2026-12-03T09:30:00Z",
+  "supersedes": "aas1:base:operating-agent-001:act-0001#attribution-1",
+  "adoptions": [
+    {
+      "adopterRef": "did:ais1:sponsor:example-parent-holdings",
+      "adoptedThrough": "did:ais1:base:holdings-agent-07",
+      "decision": "adopt",
+      "at": "2026-12-03T09:30:00Z",
+      "signature": {
+        "alg": "EdDSA",
+        "hashAlg": "SHA-256",
+        "canonicalisation": "JCS",
+        "keyRef": "did:ais1:sponsor:holdings-director-01#key-1",
+        "value": "zSig"
+      }
+    }
+  ]
+}
